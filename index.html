@@ -302,6 +302,8 @@ h1,h2,h3,.display{font-family:"Inter Tight",system-ui,sans-serif;line-height:1.0
 .svc-card h3{font-size:1.42rem;font-weight:700;margin:18px 0 16px;max-width:15ch}
 .svc-card.light h3{color:var(--petrol)}
 .svc-media{border-radius:18px;overflow:hidden;aspect-ratio:1/1;background:var(--petrol-2);flex:none}
+.svc-media.svc-media-45{aspect-ratio:4/5}
+.svc-card:hover .svc-media.svc-media-45 img{transform:none}
 .svc-media img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;pointer-events:none;-webkit-user-drag:none;filter:saturate(1.05) contrast(1.03);transition:transform .7s cubic-bezier(.22,1,.36,1)}
 .svc-card:hover .svc-media img{transform:scale(1.035)}
  .svc-media.funnel-media{background:radial-gradient(420px 300px at 88% 0%,rgba(127,196,209,.28),transparent 62%),linear-gradient(155deg,var(--petrol-3),var(--petrol) 58%,var(--petrol-2));padding:26px;display:flex;flex-direction:column;justify-content:center;gap:20px;color:#fff;text-align:left}
@@ -1690,9 +1692,9 @@ var SERVICES = [
  {tag:"Estratégia", title:"Posicionamento estratégico", text:"Diagnóstico, arquétipo e direção de marca para o perfil parar de ser “mais um” no segmento.", imgKey:"svc-1", alt:"Barras proporcionais do funil de conteúdo: 60% topo, 20% meio e 20% fundo", href:"#processo"},
  {tag:"Identidade", title:"Identidade visual e MIV", text:"Identidades impactantes e manual de identidade para a marca se manter coerente em tudo.", imgKey:"svc-2", alt:"Logo do Gottardi Restaurante em bordô sobre fundo creme, com chapéu de chef sobre a letra G e faixas verde, branca e vermelha", href:"#identidade"},
  {tag:"Conteúdo", title:"Planejamento de conteúdo mensal", titleHtml:'<span class="t-line">Planejamento de</span><span class="t-line">conteúdo mensal</span>', text:"Calendário com intenção: cada conteúdo com função dentro do posicionamento.", imgKey:"svc-3", alt:"Guilherme de camisa preta trabalhando no computador, concentrado no planejamento de conteúdo", href:"#carrosseis"},
- {tag:"Design", title:"Design para social media", titleHtml:'<span class="t-line">Design para</span><span class="t-line">social media</span>', text:"Peças que param o dedo e comunicam valor, do institucional ao comercial.", imgKey:"svc-4", alt:"Arte de social media da TecGesso criada por Guilherme: trabalhador de capacete azul em obra de drywall ao lado do texto Na obra, fazer na ordem certa também é fazer melhor", href:"#cases"},
  {tag:"Vídeo", title:"Captação e edição de vídeo", titleHtml:'<span class="t-line">Captação e</span><span class="t-line">edição de vídeo</span>', text:"Conteúdo em vídeo pensado para o formato, do roteiro visual à entrega final.", imgKey:"svc-5", alt:"Guilherme apresentando no flip chart enquanto uma câmera em gimbal grava o conteúdo", href:"#processo"},
- {tag:"Liderança", title:"Direção e liderança criativa", titleHtml:'<span class="t-line">Direção e</span><span class="t-line">liderança criativa</span>', text:"Coordenação de social media, filmmakers e editores com padrão de qualidade.", imgKey:"svc-6", alt:"Guilherme conduzindo uma reunião de estratégia com a equipe sentada ao redor do flip chart", href:"#processo"}
+ {tag:"Liderança", title:"Direção e liderança criativa", titleHtml:'<span class="t-line">Direção e</span><span class="t-line">liderança criativa</span>', text:"Coordenação de social media, filmmakers e editores com padrão de qualidade.", imgKey:"svc-6", alt:"Guilherme conduzindo uma reunião de estratégia com a equipe sentada ao redor do flip chart", href:"#processo"},
+ {tag:"Design", title:"Design para social media", titleHtml:'<span class="t-line">Design para</span><span class="t-line">social media</span>', text:"Peças que param o dedo e comunicam valor, do institucional ao comercial.", imgKey:"svc-4", alt:"Arte de social media da TecGesso criada por Guilherme: trabalhador de capacete azul em obra de drywall ao lado do texto Na obra, fazer na ordem certa também é fazer melhor", href:"#cases"}
 ];
 
 /* ---------- marquee ---------- */
@@ -1746,7 +1748,7 @@ SERVICES.forEach(function(s,i){
         '<div class="funnel-row"><div class="funnel-meta"><strong>Meio</strong><span>20%</span></div><div class="funnel-track"><div class="funnel-bar meio" style="--w:33.333%"></div></div></div>' +
         '<div class="funnel-row"><div class="funnel-meta"><strong>Fundo</strong><span>20%</span></div><div class="funnel-track"><div class="funnel-bar fundo" style="--w:33.333%"></div></div></div>' +
       '</div>' :
-      '<div class="svc-media"><img data-svc-img="'+s.imgKey+'" alt="'+s.alt+'" loading="lazy" decoding="async" draggable="false" width="1080" height="1080"></div>') +
+      '<div class="svc-media'+(s.imgKey==="svc-4"?' svc-media-45':'')+'"><img data-svc-img="'+s.imgKey+'" alt="'+s.alt+'" loading="lazy" decoding="async" draggable="false" width="1080" height="'+(s.imgKey==="svc-4"?'1350':'1080')+'"></div>') +
     '<p>'+s.text+'</p>' +
     '<div class="svc-foot"><span class="svc-num">'+pad2(i+1)+' / '+pad2(SERVICES.length)+'</span>' +
     '<a class="circle-btn" href="'+s.href+'" aria-label="Ver mais sobre '+s.title+'">↗</a></div>';
