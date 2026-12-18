@@ -243,11 +243,11 @@ h1,h2,h3,.display{font-family:"Inter Tight",system-ui,sans-serif;line-height:1.0
 
 /* marquee */
 .marquee{background:var(--accent);color:#fff;overflow:hidden;padding:17px 0;border-radius:999px;box-shadow:var(--shadow-soft)}
-.marquee-track{display:flex;width:max-content;animation:scroll 38s linear infinite}
+.marquee-track{display:flex;width:max-content;min-width:100%;animation:scroll 38s linear infinite;will-change:transform;-webkit-transform:translate3d(0,0,0);transform:translate3d(0,0,0)}
 .marquee:hover .marquee-track{animation-play-state:paused}
-.marquee-track span{letter-spacing:-0.03em;font-weight:700;font-size:1.05rem;white-space:nowrap;padding-right:18px;display:inline-flex;align-items:center;gap:18px}
+.marquee-track span{flex:0 0 auto;letter-spacing:-0.03em;font-weight:700;font-size:1.05rem;white-space:nowrap;padding-right:18px;display:inline-flex;align-items:center;gap:18px}
 .marquee-track i{font-style:normal;opacity:.65;font-size:.8rem}
-@keyframes scroll{to{transform:translateX(-50%)}}
+@keyframes scroll{from{-webkit-transform:translate3d(0,0,0);transform:translate3d(0,0,0)}to{-webkit-transform:translate3d(-50%,0,0);transform:translate3d(-50%,0,0)}}
 @media(max-width:640px){.marquee{border-radius:24px}}
 
 /* ---------- sobre ---------- */
@@ -1139,7 +1139,7 @@ body{background:#e9eff2}
   </div>
 </header>
 
-<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"><span>Stage Produções <i>✦</i></span><span>Viva Hits Festival <i>✦</i></span><span>Vivatto <i>✦</i></span><span>Dellar Móveis <i>✦</i></span><span>Adrianu's Persianas <i>✦</i></span><span>Tec Gesso <i>✦</i></span><span>QT Equipamentos <i>✦</i></span><span>COHIPA <i>✦</i></span><span>Howse <i>✦</i></span><span>Lepton <i>✦</i></span><span>Rossetto &amp; Lorenzi <i>✦</i></span><span>Mello &amp; Ribeiro <i>✦</i></span><span>Entercap <i>✦</i></span><span>Felipe Machado · Mentori <i>✦</i></span><span>Co Essência <i>✦</i></span><span>Max Facas <i>✦</i></span><span>Gottardi Restaurante <i>✦</i></span><span>Stage Produções <i>✦</i></span><span>Viva Hits Festival <i>✦</i></span><span>Vivatto <i>✦</i></span><span>Dellar Móveis <i>✦</i></span><span>Adrianu's Persianas <i>✦</i></span><span>Tec Gesso <i>✦</i></span><span>QT Equipamentos <i>✦</i></span><span>COHIPA <i>✦</i></span><span>Howse <i>✦</i></span><span>Lepton <i>✦</i></span><span>Rossetto &amp; Lorenzi <i>✦</i></span><span>Mello &amp; Ribeiro <i>✦</i></span><span>Entercap <i>✦</i></span><span>Felipe Machado · Mentori <i>✦</i></span><span>Co Essência <i>✦</i></span><span>Max Facas <i>✦</i></span><span>Gottardi Restaurante <i>✦</i></span></div></div>
 
 <!-- ================= SOBRE ================= -->
 <section class="block block-white" id="sobre">
