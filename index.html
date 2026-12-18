@@ -1600,7 +1600,7 @@ var lb = document.getElementById("lightbox"), lbImg = document.getElementById("l
 var curCase = 0, curArt = 0, lastFocus = null, lbItems = [], lbName = "", lbHandle = "", lbMode = "case";
 function caseItems(c){
   return c.arts.map(function(a,i){
-    return {src:"assets/" + c.slug + "-" + (i+1) + ".webp", alt:"Arte de " + c.name + ": " + a, label:a};
+    return {src:"assets/" + c.slug + "-" + (i+1) + ".svg", alt:"Arte de " + c.name + ": " + a, label:a};
   });
 }
 var lbToken = 0;
@@ -1697,7 +1697,7 @@ var expShownArt = 0;     /* arte exibida do case atual: 0 ou 1 */
 var expToken = 0;        /* invalida commits de cliques antigos */
 var expFeatureImgs = [], expBgImgs = []; /* [arte 1, arte 2] do case exibido */
 
-function artSrc(c, i){ return "assets/" + c.slug + "-" + (i+1) + ".webp"; }
+function artSrc(c, i){ return "assets/" + c.slug + "-" + (i+1) + ".svg"; }
 function preloadCase(c){
   return Promise.all([preloadImg(artSrc(c,0)), preloadImg(artSrc(c,1))]);
 }
