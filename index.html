@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
+<meta name="theme-color" content="#e3ebef">
 <meta name="description" content="Guilherme Silveira: Gestor de Posicionamento, Head de Conteúdo e Designer. Diagnóstico estratégico, identidade visual e conteúdo para marcas que querem se diferenciar. Gravataí/RS.">
 <link rel="icon" href="data:,">
 <title>Guilherme Silveira: Posicionamento, Conteúdo e Design</title>
@@ -1032,6 +1033,22 @@ a,button{touch-action:manipulation}
     linear-gradient(0deg,#0d222d 0%,rgba(13,34,45,.96) 10%,rgba(14,36,47,.6) 22%,rgba(14,36,47,.22) 34%,transparent 47%)}
   /* card mais perto dos botões, sem buraco entre os blocos */
   .proof-wrap{margin-top:28px}
+}
+
+/* ajuste leve: sombras e menu (pedido do Gui, print do iPhone) */
+body{background:#e9eff2}
+#ambient{opacity:.32}
+.block-white{box-shadow:0 10px 28px -22px rgba(14,36,47,.16)}
+.block-dark{box-shadow:0 14px 36px -28px rgba(14,36,47,.34)}
+.sticky-nav{background:rgba(14,36,47,.42);border-color:rgba(255,255,255,.10);
+  backdrop-filter:blur(10px) saturate(1.08);-webkit-backdrop-filter:blur(10px) saturate(1.08);
+  box-shadow:0 10px 28px -18px rgba(14,36,47,.32)}
+.sticky-nav a{color:#f2f7f9;text-shadow:0 1px 8px rgba(14,36,47,.5)}
+.sticky-nav a:hover{background:rgba(255,255,255,.16);color:#fff}
+.sticky-nav a.sn-cta{background:rgba(46,125,140,.94);text-shadow:none}
+@media(max-width:860px){
+  .sticky-nav{background:rgba(14,36,47,.42);
+    backdrop-filter:blur(10px) saturate(1.08);-webkit-backdrop-filter:blur(10px) saturate(1.08)}
 }
 </style>
 </head>
