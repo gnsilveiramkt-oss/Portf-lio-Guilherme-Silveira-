@@ -304,6 +304,23 @@ h1,h2,h3,.display{font-family:"Inter Tight",system-ui,sans-serif;line-height:1.0
 .svc-media{border-radius:18px;overflow:hidden;aspect-ratio:1/1;background:var(--petrol-2);flex:none}
 .svc-media img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;pointer-events:none;-webkit-user-drag:none;filter:saturate(1.05) contrast(1.03);transition:transform .7s cubic-bezier(.22,1,.36,1)}
 .svc-card:hover .svc-media img{transform:scale(1.035)}
+ .svc-media.funnel-media{background:radial-gradient(420px 300px at 88% 0%,rgba(127,196,209,.28),transparent 62%),linear-gradient(155deg,var(--petrol-3),var(--petrol) 58%,var(--petrol-2));padding:26px;display:flex;flex-direction:column;justify-content:center;gap:20px;color:#fff;text-align:left}
+.funnel-title{font-size:1.28rem;font-weight:700;letter-spacing:-.04em;line-height:1.05}
+.funnel-title em{font-style:normal;color:var(--accent-bright)}
+.funnel-row{display:grid;gap:8px}
+.funnel-meta{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+.funnel-meta strong{font-size:1rem;font-weight:600;letter-spacing:-.03em;color:#e6f0f4}
+.funnel-meta span{font-size:1.5rem;font-weight:800;letter-spacing:-.04em;line-height:1}
+.funnel-track{height:15px;border-radius:999px;background:rgba(255,255,255,.13);overflow:hidden}
+.funnel-bar{height:100%;width:var(--w);border-radius:999px;transform-origin:left center;animation:funnelGrow .9s cubic-bezier(.22,1,.36,1) both}
+.funnel-row:nth-of-type(3) .funnel-bar{animation-delay:.12s}
+.funnel-row:nth-of-type(4) .funnel-bar{animation-delay:.24s}
+.funnel-bar.topo{background:var(--accent-bright)}
+.funnel-bar.meio{background:var(--accent)}
+.funnel-bar.fundo{background:var(--gray)}
+@keyframes funnelGrow{from{transform:scaleX(.08)}to{transform:scaleX(1)}}
+@media(max-width:720px){.svc-media.funnel-media{padding:20px;gap:13px}.funnel-title{font-size:1.12rem}.funnel-row{gap:6px}.funnel-meta strong{font-size:.94rem}.funnel-meta span{font-size:1.24rem}.funnel-track{height:11px}}
+@media (prefers-reduced-motion:reduce){.funnel-bar{animation:none}}
 .svc-card p{margin-top:16px;font-size:.97rem;line-height:1.55;flex:1}
 .svc-card.light p{color:var(--muted)}
 .svc-card.dark p{color:#b9c9d1}
@@ -1400,7 +1417,7 @@ h2 .w>span{transition-duration:.65s}
         <h3>Gottardi Restaurante</h3>
         <p>A primeira marca do restaurante, criada para ser acolhedora, confiável e acessível, e apresentada ao cliente em uma landing page completa, do conceito às aplicações.</p>
         <div class="id-ctas" style="margin-top:20px">
-          <a class="btn btn-solid" href="https://www.instagram.com/restaurantegottardi" target="_blank" rel="noopener">Ver a identidade visual completa <span class="arr" aria-hidden="true">↗</span></a>
+          <a class="btn btn-solid" href="https://agenciainove.github.io/identidade-visual-gottardi-restaurante/" target="_blank" rel="noopener">Ver a identidade visual completa <span class="arr" aria-hidden="true">↗</span></a>
           <a class="case-handle" href="https://www.instagram.com/restaurantegottardi" target="_blank" rel="noopener">@restaurantegottardi</a>
         </div>
         <ul class="id-points">
@@ -1608,7 +1625,7 @@ function loadHeavyAssets(){
 function loadMidia(){
   if(midiaLoaded) return Promise.resolve(true);
   if(midiaPromise) return midiaPromise;
-  midiaPromise=loadScriptOnce("assets/servicos.js?v=7").then(function(){
+  midiaPromise=loadScriptOnce("assets/servicos.js?v=8").then(function(){
     midiaLoaded=true;
     document.querySelectorAll("[data-svc-img]").forEach(function(im){
       var src=(window.SVC_IMGS||{})[im.dataset.svcImg];
@@ -1670,8 +1687,8 @@ var STEPS = [
  ["Entrega e aprovação","Estratégia tática para o ciclo ser entregue na data certa, com aprovações conduzidas junto ao cliente, sem ruído e sem atraso."]
 ];
 var SERVICES = [
- {tag:"Estratégia", title:"Posicionamento estratégico", text:"Diagnóstico, arquétipo e direção de marca para o perfil parar de ser “mais um” no segmento.", imgKey:"svc-1", alt:"Ilustração de funil em azul-petróleo e cinza repartido em três partes: 60% topo, 20% meio e 20% fundo", href:"#processo"},
- {tag:"Identidade", title:"Identidade visual e MIV", text:"Identidades impactantes e manual de identidade para a marca se manter coerente em tudo.", imgKey:"svc-2", alt:"Logo do Gottardi Restaurante em creme sobre fundo vermelho, com chapéu de chef sobre a letra G", href:"#identidade"},
+ {tag:"Estratégia", title:"Posicionamento estratégico", text:"Diagnóstico, arquétipo e direção de marca para o perfil parar de ser “mais um” no segmento.", imgKey:"svc-1", alt:"Barras proporcionais do funil de conteúdo: 60% topo, 20% meio e 20% fundo", href:"#processo"},
+ {tag:"Identidade", title:"Identidade visual e MIV", text:"Identidades impactantes e manual de identidade para a marca se manter coerente em tudo.", imgKey:"svc-2", alt:"Logo do Gottardi Restaurante em bordô sobre fundo creme, com chapéu de chef sobre a letra G e faixas verde, branca e vermelha", href:"#identidade"},
  {tag:"Conteúdo", title:"Planejamento de conteúdo mensal", titleHtml:'<span class="t-line">Planejamento de</span><span class="t-line">conteúdo mensal</span>', text:"Calendário com intenção: cada conteúdo com função dentro do posicionamento.", imgKey:"svc-3", alt:"Guilherme de camisa preta trabalhando no computador, concentrado no planejamento de conteúdo", href:"#carrosseis"},
  {tag:"Design", title:"Design para social media", titleHtml:'<span class="t-line">Design para</span><span class="t-line">social media</span>', text:"Peças que param o dedo e comunicam valor, do institucional ao comercial.", imgKey:"svc-4", alt:"Arte de social media da TecGesso criada por Guilherme: trabalhador de capacete azul em obra de drywall ao lado do texto Na obra, fazer na ordem certa também é fazer melhor", href:"#cases"},
  {tag:"Vídeo", title:"Captação e edição de vídeo", titleHtml:'<span class="t-line">Captação e</span><span class="t-line">edição de vídeo</span>', text:"Conteúdo em vídeo pensado para o formato, do roteiro visual à entrega final.", imgKey:"svc-5", alt:"Guilherme apresentando no flip chart enquanto uma câmera em gimbal grava o conteúdo", href:"#processo"},
@@ -1722,7 +1739,14 @@ SERVICES.forEach(function(s,i){
   card.innerHTML =
     '<span class="svc-tag">'+s.tag+'</span>' +
     '<h3>'+(s.titleHtml || s.title)+'</h3>' +
-    '<div class="svc-media"><img data-svc-img="'+s.imgKey+'" alt="'+s.alt+'" loading="lazy" decoding="async" draggable="false" width="1080" height="1080"></div>' +
+    (i===0 ?
+      '<div class="svc-media funnel-media" role="img" aria-label="'+s.alt+'">' +
+        '<div class="funnel-title">Conteúdo com <em>função.</em></div>' +
+        '<div class="funnel-row"><div class="funnel-meta"><strong>Topo</strong><span>60%</span></div><div class="funnel-track"><div class="funnel-bar topo" style="--w:100%"></div></div></div>' +
+        '<div class="funnel-row"><div class="funnel-meta"><strong>Meio</strong><span>20%</span></div><div class="funnel-track"><div class="funnel-bar meio" style="--w:33.333%"></div></div></div>' +
+        '<div class="funnel-row"><div class="funnel-meta"><strong>Fundo</strong><span>20%</span></div><div class="funnel-track"><div class="funnel-bar fundo" style="--w:33.333%"></div></div></div>' +
+      '</div>' :
+      '<div class="svc-media"><img data-svc-img="'+s.imgKey+'" alt="'+s.alt+'" loading="lazy" decoding="async" draggable="false" width="1080" height="1080"></div>') +
     '<p>'+s.text+'</p>' +
     '<div class="svc-foot"><span class="svc-num">'+pad2(i+1)+' / '+pad2(SERVICES.length)+'</span>' +
     '<a class="circle-btn" href="'+s.href+'" aria-label="Ver mais sobre '+s.title+'">↗</a></div>';
@@ -2152,7 +2176,7 @@ selectCar(0, true);
 
 /* ---------- lista de trabalhos ---------- */
 var WORKS = [
- {title:"Gottardi Restaurante", cat:"Identidade visual", seg:"Restaurante · apresentação completa", href:"https://www.instagram.com/restaurantegottardi", ext:true},
+ {title:"Gottardi Restaurante", cat:"Identidade visual", seg:"Restaurante · apresentação completa", href:"https://agenciainove.github.io/identidade-visual-gottardi-restaurante/", ext:true},
  {title:"O que torna um projeto Vivatto exclusivo?", cat:"Carrossel · 5 slides", seg:"Vivatto · móveis de alto padrão", car:0},
  {title:"Nem toda aquisição é crescimento", cat:"Carrossel · 5 slides", seg:"Rossetto & Lorenzi · M&A", car:1},
  {title:"Água dentro de um painel IP66 fechado?", cat:"Carrossel · 5 slides", seg:"QT Equipamentos · engenharia", car:2},
